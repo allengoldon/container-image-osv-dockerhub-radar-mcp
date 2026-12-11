@@ -1,0 +1,123 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Normalized Docker Hub Container Image, Multi-Arch & OSV/KEV Risk Profiles",
+      "transformation": {
+        "fields": [
+          "image_ref",
+          "namespace",
+          "repository",
+          "tag",
+          "is_official_library",
+          "security_trust_score",
+          "risk_score",
+          "risk_tier",
+          "freshness_tier",
+          "freshness_days",
+          "tag_last_pushed_at",
+          "multi_arch_supported",
+          "architectures_label",
+          "compressed_size_mb",
+          "digest_drift_vs_latest",
+          "is_floating_tag",
+          "osv_vuln_count",
+          "cisa_kev_count",
+          "pull_count",
+          "star_count",
+          "source_feeds_label"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "image_ref": {
+            "label": "Image Reference",
+            "format": "text"
+          },
+          "namespace": {
+            "label": "Namespace",
+            "format": "text"
+          },
+          "repository": {
+            "label": "Repository",
+            "format": "text"
+          },
+          "tag": {
+            "label": "Tag",
+            "format": "text"
+          },
+          "is_official_library": {
+            "label": "Official Library",
+            "format": "boolean"
+          },
+          "security_trust_score": {
+            "label": "Trust Score (0-100)",
+            "format": "number"
+          },
+          "risk_score": {
+            "label": "Risk Score (0-100)",
+            "format": "number"
+          },
+          "risk_tier": {
+            "label": "Risk Tier",
+            "format": "text"
+          },
+          "freshness_tier": {
+            "label": "Freshness",
+            "format": "text"
+          },
+          "freshness_days": {
+            "label": "Age (Days)",
+            "format": "number"
+          },
+          "tag_last_pushed_at": {
+            "label": "Tag Last Pushed",
+            "format": "text"
+          },
+          "multi_arch_supported": {
+            "label": "Multi-Arch (amd64+arm64)",
+            "format": "boolean"
+          },
+          "architectures_label": {
+            "label": "Architectures",
+            "format": "text"
+          },
+          "compressed_size_mb": {
+            "label": "Size (MB)",
+            "format": "number"
+          },
+          "digest_drift_vs_latest": {
+            "label": "Digest Drift",
+            "format": "text"
+          },
+          "is_floating_tag": {
+            "label": "Floating Tag",
+            "format": "boolean"
+          },
+          "osv_vuln_count": {
+            "label": "OSV CVEs",
+            "format": "number"
+          },
+          "cisa_kev_count": {
+            "label": "CISA KEV",
+            "format": "number"
+          },
+          "pull_count": {
+            "label": "Pulls",
+            "format": "number"
+          },
+          "star_count": {
+            "label": "Stars",
+            "format": "number"
+          },
+          "source_feeds_label": {
+            "label": "Sources",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

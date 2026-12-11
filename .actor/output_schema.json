@@ -1,0 +1,22 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Docker Hub + Google OSV & CISA KEV Container Image Radar Output",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "title": "Run Summary (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    },
+    "brief": {
+      "type": "string",
+      "title": "Container Security & OSV/KEV Brief (Markdown)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/CONTAINER_OSV_BRIEF.md"
+    },
+    "records": {
+      "type": "string",
+      "title": "Normalized Zero-PII Container Image & OSV/KEV Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

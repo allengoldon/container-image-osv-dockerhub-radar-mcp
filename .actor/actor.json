@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "container-image-osv-dockerhub-radar-mcp",
+  "title": "Docker Hub + Google OSV & CISA KEV Container Image Radar MCP",
+  "description": "Query strictly official unauthenticated public JSON APIs (Docker Hub v2 Repositories & Tags API, Google OSV /v1/query & /v1/querybatch, and CISA Known Exploited Vulnerabilities Catalog) with DNS-pinned HTTPS SSRF allowlist, 32 MiB bounded reads, and Zero-PII scrubbing. Audits container image freshness, linux/amd64 & linux/arm64 multi-arch coverage, compressed size & digest drift vs :latest, Dockerfile base-image extraction, SBOM/package OSV CVE & CISA KEV risk scoring (0-100), and CONTAINER_OSV_BRIEF.md with Hosted/Stdio MCP support.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

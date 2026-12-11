@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "container-image-osv-dockerhub-radar-mcp"
+version = "0.1.0"
+description = "Official Docker Hub v2 + Google OSV & CISA KEV Container Image Radar MCP with multi-arch tag audit, compressed size/digest drift detection, Dockerfile/SBOM CVE lookup, DNS-pinned HTTPS SSRF allowlist, and Zero-PII scrubbing."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+  {name = "DevPulse Labs"}
+]
+keywords = [
+  "docker",
+  "dockerhub",
+  "osv",
+  "cve",
+  "cisa-kev",
+  "container-security",
+  "sbom",
+  "devsecops",
+  "mcp",
+  "apify"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+  "Topic :: System :: Software Distribution"
+]
+dependencies = []
+
+[project.optional-dependencies]
+apify = ["apify>=2.0.0,<4.0.0"]
+
+[project.urls]
+Homepage = "https://github.com/allengoldon/container-image-osv-dockerhub-radar-mcp"
+Repository = "https://github.com/allengoldon/container-image-osv-dockerhub-radar-mcp"
+Issues = "https://github.com/allengoldon/container-image-osv-dockerhub-radar-mcp/issues"
+Catalog = "https://apify.com/devpulse_labs"
+
+[project.scripts]
+container-image-osv-dockerhub-radar-mcp = "src.main:main"
+container-osv-radar-mcp = "src.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

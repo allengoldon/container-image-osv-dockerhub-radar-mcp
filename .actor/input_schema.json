@@ -1,0 +1,130 @@
+{
+  "title": "Docker Hub + Google OSV & CISA KEV Container Image Radar Input",
+  "description": "Audit official and community Docker Hub container images, multi-arch tags (linux/amd64, linux/arm64), compressed size & digest drift, optional Dockerfile base images, and SBOM/package OSV CVE + CISA KEV risk via strictly official public JSON APIs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "images": {
+      "title": "Target Container Images (Docker Hub)",
+      "type": "array",
+      "description": "List of Docker Hub container image references (e.g. 'nginx:latest', 'python:3.12-slim', 'node:20-alpine', 'bitnami/nginx:latest'). Official library images and community namespace/repo:tag refs are supported. Non-Docker Hub or private/local registry URLs are blocked by the strict SSRF allowlist.",
+      "editor": "stringList",
+      "default": [
+        "nginx:latest",
+        "python:3.12-slim",
+        "node:20-alpine"
+      ],
+      "prefill": [
+        "nginx:latest",
+        "python:3.12-slim",
+        "node:20-alpine"
+      ]
+    },
+    "dockerfileContent": {
+      "title": "Optional Dockerfile Content",
+      "type": "string",
+      "description": "Optional raw Dockerfile text. Extracts FROM base images (excluding scratch/stage aliases) and pinned pip/npm/apk packages for automatic Docker Hub & OSV/KEV auditing.",
+      "editor": "textarea",
+      "default": ""
+    },
+    "sbomPackages": {
+      "title": "Optional SBOM Package/Version Specs",
+      "type": "array",
+      "description": "Optional package/version strings (e.g. 'PyPI:requests==2.31.0', 'npm:lodash@4.17.20', 'Debian:12:openssl@3.0.11-1~deb12u2', 'Alpine:v3.18:openssl@3.1.4-r0') or Package URLs ('pkg:pypi/requests@2.31.0') queried against Google OSV and CISA KEV.",
+      "editor": "stringList",
+      "default": []
+    },
+    "sbomJson": {
+      "title": "Optional CycloneDX / SPDX SBOM JSON",
+      "type": "string",
+      "description": "Optional CycloneDX (components[].purl) or SPDX (packages[].externalRefs) JSON payload for batch OSV CVE + CISA KEV vulnerability lookup.",
+      "editor": "textarea",
+      "default": ""
+    },
+    "includeDigestDriftCheck": {
+      "title": "Compare Pinned Tag Digest vs :latest",
+      "type": "boolean",
+      "description": "When true and a target image uses a non-latest tag (e.g. 'python:3.12-slim'), also checks the repository's :latest tag digest to flag digest drift.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "includeOsv": {
+      "title": "Include Google OSV Vulnerability Lookup",
+      "type": "boolean",
+      "description": "When true, queries https://api.osv.dev/v1/querybatch / /v1/query for any SBOM or Dockerfile-extracted packages.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "includeCisaKev": {
+      "title": "Cross-Reference CISA KEV Catalog",
+      "type": "boolean",
+      "description": "When true, cross-references discovered OSV CVE IDs against the official CISA Known Exploited Vulnerabilities (KEV) JSON feed.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "requireMultiArch": {
+      "title": "Require Both linux/amd64 and linux/arm64",
+      "type": "boolean",
+      "description": "Optional filter to emit only container images publishing active linux/amd64 and linux/arm64 manifests.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "staleDaysThreshold": {
+      "title": "Stale Image Threshold (Days)",
+      "type": "integer",
+      "description": "Number of days since last tag push before classifying an image as STALE (30-730).",
+      "editor": "number",
+      "default": 180,
+      "minimum": 30,
+      "maximum": 730
+    },
+    "minTrustScore": {
+      "title": "Minimum Security Trust Score (0-100)",
+      "type": "number",
+      "description": "Optional filter to emit only image/SBOM profiles meeting at least this Security Trust Score.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 100
+    },
+    "sortBy": {
+      "title": "Ranking Sort Order",
+      "type": "string",
+      "description": "Sort profiles by trust_score_desc, risk_score_desc, freshness_days_asc, or size_mb_asc.",
+      "editor": "select",
+      "enum": [
+        "trust_score_desc",
+        "risk_score_desc",
+        "freshness_days_asc",
+        "size_mb_asc"
+      ],
+      "default": "trust_score_desc"
+    },
+    "maxResults": {
+      "title": "Max Profiles to Emit",
+      "type": "integer",
+      "description": "Maximum normalized container image & OSV/KEV profiles emitted to the dataset (1-50).",
+      "editor": "number",
+      "default": 25,
+      "prefill": 25,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "userAgent": {
+      "title": "Custom Descriptive User-Agent",
+      "type": "string",
+      "description": "Optional descriptive User-Agent header sent to Docker Hub, Google OSV, and CISA KEV APIs.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "maxBudgetCents": {
+      "title": "Optional Budget Cap (USD Cents)",
+      "type": "integer",
+      "description": "Optional soft budget cap in US cents (for example: 25 means $0.25). Leave at 0 to inherit Apify platform spending limits.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    }
+  },
+  "required": []
+}

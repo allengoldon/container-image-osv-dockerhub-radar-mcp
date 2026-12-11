@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "currency": "USD",
+  "pricingModel": "PAY_PER_EVENT",
+  "events": [
+    {
+      "eventName": "actor-start",
+      "title": "Actor Run Start",
+      "description": "Charged once when a Docker Hub + Google OSV & CISA KEV Container Image Radar run initializes.",
+      "priceUsd": 0.005,
+      "priceMicroUsd": 5000
+    },
+    {
+      "eventName": "container-registry-osv-query",
+      "title": "Official Docker Hub / OSV / CISA KEV API Query",
+      "description": "Charged per official unauthenticated public JSON API query executed against hub.docker.com, api.osv.dev, or www.cisa.gov.",
+      "priceUsd": 0.004,
+      "priceMicroUsd": 4000
+    },
+    {
+      "eventName": "container-image-profile-emitted",
+      "title": "Container Image & OSV/KEV Risk Profile Emitted",
+      "description": "Charged per Zero-PII scrubbed, DevSecOps-scored container image or SBOM/Dockerfile supply-chain risk profile emitted.",
+      "priceUsd": 0.005,
+      "priceMicroUsd": 5000
+    }
+  ]
+}
