@@ -13,5 +13,15 @@
   "storages": {
     "dataset": "./dataset_schema.json"
   },
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "seoTitle": "Docker Container OSV CVE & CISA KEV Radar MCP",
+  "seoDescription": "Zero-config Docker Hub, Google OSV CVE, and CISA KEV container security MCP. Audits multi-arch tags, digest drift, Dockerfiles, and SBOMs with no API keys.",
+  "categories": [
+    "MCP_SERVER",
+    "DEVELOPER_TOOLS",
+    "AI",
+    "AUTOMATION"
+  ],
+  "readme": "../README.md",
+  "webServerMcpPath": "/mcp"
 }

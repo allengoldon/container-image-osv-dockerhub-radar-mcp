@@ -15,7 +15,7 @@
         "node:20-alpine"
       ],
       "prefill": [
-        "nginx:latest",
+        "nginx:1.25",
         "python:3.12-slim",
         "node:20-alpine"
       ]
@@ -32,7 +32,11 @@
       "type": "array",
       "description": "Optional package/version strings (e.g. 'PyPI:requests==2.31.0', 'npm:lodash@4.17.20', 'Debian:12:openssl@3.0.11-1~deb12u2', 'Alpine:v3.18:openssl@3.1.4-r0') or Package URLs ('pkg:pypi/requests@2.31.0') queried against Google OSV and CISA KEV.",
       "editor": "stringList",
-      "default": []
+      "default": [],
+      "prefill": [
+        "PyPI:requests==2.31.0",
+        "npm:lodash@4.17.20"
+      ]
     },
     "sbomJson": {
       "title": "Optional CycloneDX / SPDX SBOM JSON",
@@ -98,7 +102,8 @@
         "freshness_days_asc",
         "size_mb_asc"
       ],
-      "default": "trust_score_desc"
+      "default": "trust_score_desc",
+      "prefill": "trust_score_desc"
     },
     "maxResults": {
       "title": "Max Profiles to Emit",
