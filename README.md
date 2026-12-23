@@ -7,6 +7,7 @@ Query strictly official unauthenticated public JSON APIs (**Docker Hub Registry 
 > - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
 > - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate) · [Action Repo](https://github.com/allengoldon/devpulse-ai-ready-pr-gate)
 > - **Run 24×7 Hosted on Apify Store / Cloud MCP (LIVE):** → [Apify Store (`devpulse_labs/container-image-osv-dockerhub-radar-mcp`)](https://apify.com/devpulse_labs/container-image-osv-dockerhub-radar-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/container-image-osv-dockerhub-radar-mcp) · [GitHub Source](https://github.com/allengoldon/container-image-osv-dockerhub-radar-mcp)
+> - **Read the 2026 Implementation Playbook:** → [**CISA KEV 4-Tier SLA, CycloneDX SBOM & SOC 2 Compliance Playbook**](https://allengoldon.github.io/guides/cisa-kev-sbom-soc2-compliance-playbook.html)
 
 Built for **DevSecOps / AppSec teams, platform engineers, SREs, and autonomous AI coding agents** needing verified container image freshness, `linux/amd64` + `linux/arm64` multi-arch manifest coverage, compressed size & digest drift detection against `:latest`, `Dockerfile` base-image & pinned package extraction, CycloneDX / SPDX SBOM CVE lookups, and a deterministic **0–100 Container Security Trust Score**.
 
