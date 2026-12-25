@@ -1,21 +1,18 @@
 # Docker Hub + Google OSV & CISA KEV Container Image Radar MCP
 
-Query strictly official unauthenticated public JSON APIs (**Docker Hub Registry v2 Repositories & Tags API**, **Google Open Source Vulnerabilities OSV API v1**, and the **CISA Known Exploited Vulnerabilities (KEV) Catalog**) with **Zero scraping**, **Zero CAPTCHA**, **DNS-pinned HTTPS SSRF protection**, and **Zero-PII scrubbing** — packaged as an **Apify Store Actor (Pay-Per-Event)**, zero-dependency Python CLI, and **Hosted/Stdio Model Context Protocol (MCP) Server** (`uvx` zero-clone ready).
+**Audit Docker Hub images (`amd64`/`arm64`, `:latest` digest drift), `Dockerfile` dependencies, and CycloneDX/SPDX SBOMs against Google OSV CVEs and CISA KEV in one zero-config call — zero API keys, zero scraping.**
 
-> **Turn Container CVE Findings Into Audit-Grade Evidence & Automated CI/CD Gates:**
-> - **Need Audit-Ready White-Label HTML/PDF Reports + 40-Question SOC 2 / KYB Pack?** → [**DevSecOps & Vendor KYB Evidence Pack ($29 Solo / $59 Team)**](https://havsoul.gumroad.com/l/devsecops-evidence-pack) · [**Live Interactive White-Label Report Preview**](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html) *(press `Cmd/Ctrl+P` in browser to test white-label PDF export)*
-> - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
-> - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate) · [Action Repo](https://github.com/allengoldon/devpulse-ai-ready-pr-gate)
-> - **Run 24×7 Hosted on Apify Store / Cloud MCP (LIVE):** → [Apify Store (`devpulse_labs/container-image-osv-dockerhub-radar-mcp`)](https://apify.com/devpulse_labs/container-image-osv-dockerhub-radar-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/container-image-osv-dockerhub-radar-mcp) · [GitHub Source](https://github.com/allengoldon/container-image-osv-dockerhub-radar-mcp)
-> - **Read the 2026 Implementation Playbook:** → [**CISA KEV 4-Tier SLA, CycloneDX SBOM & SOC 2 Compliance Playbook**](https://allengoldon.github.io/guides/cisa-kev-sbom-soc2-compliance-playbook.html)
+| ☁️ Try Hosted Cloud MCP (24×7) | ⚡ Run Zero-Install via `uvx` | 📄 White-Label PDF & Commercial Kit |
+| --- | --- | --- |
+| [**Launch on Apify Cloud MCP →**](https://mcp.apify.com/?actors=devpulse_labs/container-image-osv-dockerhub-radar-mcp)<br>[Apify Store (`devpulse_labs`)](https://apify.com/devpulse_labs/container-image-osv-dockerhub-radar-mcp) | [**Copy `.vscode/mcp.json` & `uvx` →**](#quick-start-zero-install-uvx--ide-mcp-setup)<br>[GitHub Source](https://github.com/allengoldon/container-image-osv-dockerhub-radar-mcp) | [**Preview White-Label PDF Dossier (`Cmd/Ctrl+P`) →**](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html)<br>[**Buy DevSecOps Kit ($29/$59)**](https://havsoul.gumroad.com/l/devsecops-evidence-pack) · [**All-Access ($99)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) |
 
-Built for **DevSecOps / AppSec teams, platform engineers, SREs, and autonomous AI coding agents** needing verified container image freshness, `linux/amd64` + `linux/arm64` multi-arch manifest coverage, compressed size & digest drift detection against `:latest`, `Dockerfile` base-image & pinned package extraction, CycloneDX / SPDX SBOM CVE lookups, and a deterministic **0–100 Container Security Trust Score**.
+> **Automate PR Gates & Read the Playbook:** [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate) ([Source](https://github.com/allengoldon/devpulse-ai-ready-pr-gate)) · [**CISA KEV SLA, CycloneDX SBOM & SOC 2 Playbook**](https://allengoldon.github.io/guides/cisa-kev-sbom-soc2-compliance-playbook.html) · [**GitHub Actions SARIF & Dockerfile PR Gate Guide**](https://allengoldon.github.io/guides/github-actions-sarif-openapi-dockerfile-pr-gate-guide.html)
 
 ---
 
 ## Live Sample Output (Real Engine JSON + `CONTAINER_OSV_BRIEF.md`)
 
-Running `container-image-osv-dockerhub-radar-mcp` immediately detects digest drift from `:latest`, multi-arch `amd64`/`arm64` coverage, and active OSV/CISA KEV vulnerabilities across Dockerfiles and SBOMs:
+Running `container-image-osv-dockerhub-radar-mcp` detects `:latest` digest drift, `linux/amd64` + `linux/arm64` parity, compressed layer size, and active OSV/CISA KEV CVEs in one deterministic **0–100 Container Security Trust Score**:
 
 ```json
 {
@@ -55,69 +52,20 @@ Sample `CONTAINER_OSV_BRIEF.md` Security Posture Table:
 
 ---
 
-## Official Public JSON Endpoints Queried (Zero Keys, Zero Scraping)
+## Quick Start: Zero-Install `uvx` & IDE MCP Setup
 
-Every run queries strictly official unauthenticated public JSON APIs:
+No third-party dependencies required (Python 3.9+ standard library only).
 
-- `https://hub.docker.com/v2/repositories/{namespace}/{repo}/` — Official & community image repository metadata (`pull_count`, `star_count`, `date_registered`, `last_updated`, `status`).
-- `https://hub.docker.com/v2/repositories/{namespace}/{repo}/tags/{tag}` & `/tags?page_size=25` — Tag push freshness (`tag_last_pushed`), `linux/amd64` & `linux/arm64` manifest digests, compressed layer sizes (MB), and digest drift vs `:latest`.
-- `https://api.osv.dev/v1/query` & `https://api.osv.dev/v1/querybatch` — Google OSV CVE, GHSA, DEBIAN-CVE, ALPINE-CVE, and PYSEC advisories with CVSS severity and fixed remediation versions.
-- `https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json` — Official CISA KEV catalog cross-reference flagging actively exploited CVEs and ransomware campaign links.
-
----
-
-## Key Capabilities
-
-- **Container Image Freshness & Digest Drift Detection:** Measures days since `tag_last_pushed` (`FRESH`, `RECENT`, `AGING`, `STALE`), flags floating tags (`:latest`, `:alpine`, `:slim`), and compares pinned tag digests against `:latest` (`SAME_AS_LATEST` vs `DRIFTED_FROM_LATEST`).
-- **Multi-Arch (`linux/amd64` + `linux/arm64`) & Footprint Audit:** Verifies active architecture manifests and reports compressed size in MB per architecture to catch bloated layers or missing Apple Silicon / AWS Graviton (`arm64`) builds.
-- **`Dockerfile` & SBOM (CycloneDX / SPDX / PURL) Supply-Chain Lookup:** Parses `FROM` base images (resolving `ARG` variables, skipping `scratch` and multi-stage aliases), extracts pinned `pip`, `npm`, and `apk` dependencies, and queries Google OSV + CISA KEV across `PyPI`, `npm`, `Debian`, `Alpine`, `Go`, `crates.io`, and `Maven`.
-- **0–100 Container Security Trust Score Across 4 Pillars:**
-  1. **Image Freshness & Maintenance (`0–25` pts):** Days since last tag push + repository pull adoption.
-  2. **Multi-Arch & Tag Pinning Hygiene (`0–25` pts):** `linux/amd64` + `linux/arm64` coverage, non-floating version tag, and digest parity.
-  3. **Footprint & Official Provenance (`0–20` pts):** Official `library/*` or high-adoption provenance + lean compressed image size (`<= 50 MB` earns full points).
-  4. **OSV CVE & CISA KEV Posture (`0–30` pts):** Penalizes active OSV CVEs by severity (`CRITICAL`, `HIGH`, `MODERATE`, `LOW`) and applies an immediate `-20` pt penalty + `CRITICAL_RISK` escalation on any CISA KEV match.
-
----
-
-## Security & Zero-PII Compliance by Design
-
-- **DNS-Pinned HTTPS SSRF Allowlist:** Strictly enforces `https://` on port `443` and restricts requests exclusively to `hub.docker.com`, `api.osv.dev`, and `www.cisa.gov`. Non-Docker Hub registries (`ghcr.io`, `gcr.io`, `localhost`, RFC 1918 private IPs, link-local, CGNAT, cloud IMDS `169.254.169.254` / `fd00:ec2::254`, obfuscated IPs, and path traversals) are blocked cleanly.
-- **32 MiB Bounded Reads:** Enforces a strict `32 MiB` ceiling on both raw HTTP streams and gzip/deflate decompression.
-- **Graceful Non-Bypass Handling:** Honors `Retry-After` headers with exponential backoff on HTTP `429`/`5xx`, and cleanly records HTTP `401`/`403`/`404`/`410` or off-allowlist redirects in `feeds_status` without attempting bypasses.
-- **Zero-PII Scrubbing:** Recursively strips sensitive key names and redacts emails, phone numbers, and secret tokens across all emitted JSON and Markdown artifacts.
-
----
-
-## Pay-Per-Event (PPE) Pricing
-
-| Event Name | Description | Unit Price (USD) |
-| --- | --- | ---: |
-| `actor-start` | Charged once per Actor run initialization | `$0.005` |
-| `container-registry-osv-query` | Charged per official Docker Hub / OSV / CISA KEV API query | `$0.004` |
-| `container-image-profile-emitted` | Charged per Zero-PII container image or SBOM/Dockerfile risk profile emitted | `$0.005` |
-
----
-
-## Output Artifacts
-
-1. **Apify Dataset (`items`):** Normalized Zero-PII container image, multi-arch, digest drift, and OSV/CISA KEV risk JSON profiles.
-2. **Key-Value Store `OUTPUT`:** Full JSON summary report with `feeds_status`, `blocked_targets`, `tier_counts`, PPE `billing`, and `profiles`.
-3. **Key-Value Store `CONTAINER_OSV_BRIEF.md`:** Executive DevSecOps Markdown brief with Security Trust Score ranking, architecture digest table, and CISA KEV alert matrix.
-
----
-
-## Local CLI & Zero-Clone `uvx` Usage
-
-No third-party dependencies are required for CLI or MCP server mode (Python 3.9+ standard library only).
+### 1. Run Immediately via `uvx` (Zero Clone)
 
 ```bash
-# Run zero-clone via uvx directly from GitHub
+# Audit Docker Hub images & print CONTAINER_OSV_BRIEF.md
 uvx --from git+https://github.com/allengoldon/container-image-osv-dockerhub-radar-mcp \
   container-image-osv-dockerhub-radar-mcp \
-  --images nginx:latest,python:3.12-slim,node:20-alpine \
+  --images nginx:1.25,python:3.12-slim,node:20-alpine \
   --format markdown
 
-# Local CLI run auditing a Dockerfile + SBOM packages and exporting JSON + Brief
+# Local CLI run auditing a Dockerfile + SBOM packages
 python3 -B -m src.main \
   --dockerfile ./Dockerfile \
   --sbom-packages "PyPI:requests==2.31.0,Alpine:v3.18:openssl@3.1.4-r0" \
@@ -125,31 +73,7 @@ python3 -B -m src.main \
   --output-md ./out/CONTAINER_OSV_BRIEF.md
 ```
 
----
-
-## MCP Server Integration (Claude Desktop, Cursor, Windsurf, VS Code & Hosted HTTP)
-
-### Claude Desktop / Cursor / Windsurf (`uvx` Stdio MCP)
-
-Add this block to `claude_desktop_config.json`, `~/.cursor/mcp.json`, or Windsurf `mcp_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "container-image-osv-dockerhub-radar": {
-      "command": "uvx",
-      "args": [
-        "--from",
-        "git+https://github.com/allengoldon/container-image-osv-dockerhub-radar-mcp",
-        "container-image-osv-dockerhub-radar-mcp",
-        "--mcp"
-      ]
-    }
-  }
-}
-```
-
-### VS Code (`.vscode/mcp.json`)
+### 2. VS Code (`.vscode/mcp.json`)
 
 ```json
 {
@@ -168,37 +92,112 @@ Add this block to `claude_desktop_config.json`, `~/.cursor/mcp.json`, or Windsur
 }
 ```
 
-### Hosted JSON-RPC 2.0 HTTP Mode (`/mcp` and `/health`)
+### 3. Claude Desktop / Cursor / Windsurf (`mcp.json`)
 
-```bash
-python3 -B -m src.main --mcp-http --http-host 127.0.0.1 --http-port 8080
+```json
+{
+  "mcpServers": {
+    "container-image-osv-dockerhub-radar": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/allengoldon/container-image-osv-dockerhub-radar-mcp",
+        "container-image-osv-dockerhub-radar-mcp",
+        "--mcp"
+      ]
+    }
+  }
+}
 ```
 
-### Exposed MCP Tools & Resources
+### 4. Hosted JSON-RPC 2.0 HTTP Mode (`/mcp` & `/health`)
 
-- **Tools:** `analyze_container_images`, `inspect_dockerhub_image_tags`, `lookup_osv_kev_packages`, `audit_dockerfile_supply_chain`, `get_container_osv_brief`, `list_container_osv_sources`
-- **Resources:** `container-osv://sources`, `container-osv://pricing`
+- **One-Click Cloud MCP:** [`https://mcp.apify.com/?actors=devpulse_labs/container-image-osv-dockerhub-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/container-image-osv-dockerhub-radar-mcp)
+- **Local HTTP Server:** `python3 -B -m src.main --mcp-http --http-host 127.0.0.1 --http-port 8080`
 
 ---
 
-## Upgrade to Audit-Ready Compliance Reports, CI/CD PR Gates & 24×7 Hosted MCP
+## Free CLI/MCP vs. Commercial White-Label Kit ($29–$59 / $99 Bundle)
 
-Ready to turn container CVE & SBOM scan outputs into customer-facing security evidence, SOC 2 audit trails, and automated PR merge gates?
+| Capability | Free Open-Source CLI & MCP (MIT) | [DevSecOps & Vendor KYB Pack ($29 Solo / $59 Team)](https://havsoul.gumroad.com/l/devsecops-evidence-pack) | [DevPulse All-Access Bundle ($99 Solo / $149 Team)](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) |
+| --- | :---: | :---: | :---: |
+| Docker Hub v2, Google OSV & CISA KEV live JSON + Markdown brief | ✅ | ✅ | ✅ |
+| `uvx` Stdio MCP + Hosted HTTP `/mcp` server | ✅ | ✅ | ✅ |
+| **White-label print/PDF Compliance Dossier** ([Live Preview](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html)) | — | ✅ | ✅ |
+| **CycloneDX 1.5 SBOM + 40-Question SOC 2 / KYB Answer Bank** | — | ✅ | ✅ |
+| **Offline `Dockerfile` + `package.json` + `requirements.txt` + TLS Audit CLI** | — | ✅ | ✅ |
+| **All 10+ DevSecOps, AI FinOps, GEO/SEO, OpsGuard & MCP Starter Kits (Save 60%+)** | — | — | ✅ |
+| **Pricing Model** | Free (MIT) / Pay-Per-Event on Apify | **One-time purchase (Zero SaaS lock-in)** | **One-time purchase (All future v1.x updates)** |
 
-- **One-Click Audit-Grade White-Label HTML/PDF Reports + 40-Question SOC 2 / KYB Pack:** Preview the [**Interactive White-Label Compliance Dossier**](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html) (press `Cmd/Ctrl+P` in your browser to test print-ready white-label PDF output) and grab the [**DevSecOps & Vendor KYB Evidence Pack ($29 Solo / $59 Team)**](https://havsoul.gumroad.com/l/devsecops-evidence-pack) — pairs Dockerfile/dependency/TLS auditing with printable compliance dossiers, a 40-question SOC 2 / vendor KYB answer bank, and Apify MCP bridge scripts.
-- **Full 10-in-1 Engineering & Security Toolkit (Save 60%+):** Unlock [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) for all flagship DevSecOps, AI GEO/SEO, OpsGuard n8n/Make automation packs, and MCP server templates.
-- **Automated GitHub CI/CD PR Blocking Gate:** Install [**DevPulse AI-Ready PR Gate on GitHub Marketplace**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate) (`uses: allengoldon/devpulse-ai-ready-pr-gate@v1` · [Source](https://github.com/allengoldon/devpulse-ai-ready-pr-gate)) to enforce OpenAPI, security header, secret/SSRF, and release readiness checks on every PR.
-- **24×7 Hosted Cloud MCP & Apify Store Rollout:** Browse [DevPulse Labs on Apify Store](https://apify.com/devpulse_labs) *(once Store rollout completes, 24×7 Hosted Cloud MCP activates at [`https://mcp.apify.com/?actors=devpulse_labs/container-image-osv-dockerhub-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/container-image-osv-dockerhub-radar-mcp); local `uvx --mcp` and `--mcp-http` work immediately with zero keys)*.
-- **Ship Production MCP Servers Faster:** Grab the [**MCP Production Starter Kit ($29/$49)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 battle-tested Python & TypeScript MCP server templates (`stdio` + Streamable HTTP) with DNS-pinned SSRF defense, token-bucket rate limiting, Zero-PII scrubbing, and micro-USD budget circuit breakers.
+---
+
+## Official Public JSON Endpoints Queried (Zero Keys, Zero Scraping)
+
+Every run queries strictly official unauthenticated public JSON APIs:
+
+- `https://hub.docker.com/v2/repositories/{namespace}/{repo}/` — Official & community image repository metadata (`pull_count`, `star_count`, `date_registered`, `last_updated`, `status`).
+- `https://hub.docker.com/v2/repositories/{namespace}/{repo}/tags/{tag}` & `/tags?page_size=25` — Tag push freshness (`tag_last_pushed`), `linux/amd64` & `linux/arm64` manifest digests, compressed layer sizes (MB), and digest drift vs `:latest`.
+- `https://api.osv.dev/v1/query` & `https://api.osv.dev/v1/querybatch` — Google OSV CVE, GHSA, DEBIAN-CVE, ALPINE-CVE, and PYSEC advisories with CVSS severity and fixed remediation versions.
+- `https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json` — Official CISA KEV catalog cross-reference flagging actively exploited CVEs and ransomware campaign links.
+
+---
+
+## Key Capabilities & 0–100 Container Security Trust Score
+
+- **Container Image Freshness & Digest Drift Detection:** Measures days since `tag_last_pushed` (`FRESH`, `RECENT`, `AGING`, `STALE`), flags floating tags (`:latest`, `:alpine`, `:slim`), and compares pinned tag digests against `:latest` (`SAME_AS_LATEST` vs `DRIFTED_FROM_LATEST`).
+- **Multi-Arch (`linux/amd64` + `linux/arm64`) & Footprint Audit:** Verifies active architecture manifests and reports compressed size in MB per architecture to catch bloated layers or missing Apple Silicon / AWS Graviton (`arm64`) builds.
+- **`Dockerfile` & SBOM (CycloneDX / SPDX / PURL) Supply-Chain Lookup:** Parses `FROM` base images (resolving `ARG` variables, skipping `scratch` and multi-stage aliases), extracts pinned `pip`, `npm`, and `apk` dependencies, and queries Google OSV + CISA KEV across `PyPI`, `npm`, `Debian`, `Alpine`, `Go`, `crates.io`, and `Maven`.
+- **4-Pillar Trust Score (`0–100`):**
+  1. **Image Freshness & Maintenance (`0–25` pts):** Days since last tag push + repository pull adoption.
+  2. **Multi-Arch & Tag Pinning Hygiene (`0–25` pts):** `linux/amd64` + `linux/arm64` coverage, non-floating version tag, and digest parity.
+  3. **Footprint & Official Provenance (`0–20` pts):** Official `library/*` or high-adoption provenance + lean compressed image size (`<= 50 MB` earns full points).
+  4. **OSV CVE & CISA KEV Posture (`0–30` pts):** Penalizes active OSV CVEs by severity (`CRITICAL`, `HIGH`, `MODERATE`, `LOW`) and applies an immediate `-20` pt penalty + `CRITICAL_RISK` escalation on any CISA KEV match.
+- **Security & Zero-PII by Design:** DNS-pinned HTTPS SSRF allowlist (`hub.docker.com`, `api.osv.dev`, `www.cisa.gov` on port `443`), `32 MiB` bounded reads, graceful HTTP `429`/`5xx` backoff, and recursive Zero-PII scrubbing.
+
+---
+
+## Exposed MCP Tools, Resources & Pay-Per-Event (PPE) Pricing
+
+- **Tools:** `analyze_container_images`, `inspect_dockerhub_image_tags`, `lookup_osv_kev_packages`, `audit_dockerfile_supply_chain`, `get_container_osv_brief`, `list_container_osv_sources`
+- **Resources:** `container-osv://sources`, `container-osv://pricing`
+- **Output Artifacts:** Apify Dataset (`items`), Key-Value Store `OUTPUT` (JSON summary + PPE billing), Key-Value Store `CONTAINER_OSV_BRIEF.md`.
+
+| Event Name | Description | Unit Price (USD) |
+| --- | --- | ---: |
+| `actor-start` | Charged once per Actor run initialization | `$0.005` |
+| `container-registry-osv-query` | Charged per official Docker Hub / OSV / CISA KEV API query | `$0.004` |
+| `container-image-profile-emitted` | Charged per Zero-PII container image or SBOM/Dockerfile risk profile emitted | `$0.005` |
+
+---
+
+## Integrated DevSecOps & Vendor KYB Security Radar Matrix
+
+Combine `container-image-osv-dockerhub-radar-mcp` with the rest of the DevPulse DevSecOps cluster for full-stack container, CVE, dependency, perimeter, and sanctions governance:
+
+| Tool / Pack | Focus Area | Links |
+| --- | --- | --- |
+| **`cisa-kev-nvd-radar-mcp`** | CISA KEV active exploits, ransomware linkage, CVSS/SSVC & BOD SLAs | [GitHub](https://github.com/allengoldon/cisa-kev-nvd-radar-mcp) · [Hosted MCP](https://mcp.apify.com/?actors=devpulse_labs/cisa-kev-nvd-radar-mcp) |
+| **`package-supply-chain-intel-mcp`** | npm & PyPI dependency OSV CVEs, bus factor, licenses & download velocity | [GitHub](https://github.com/allengoldon/package-supply-chain-intel-mcp) · [Hosted MCP](https://mcp.apify.com/?actors=devpulse_labs/package-supply-chain-intel-mcp) |
+| **`ofac-sanctions-kyb-radar-mcp`** | US Treasury OFAC SDN, Non-SDN & Trade.gov BIS vendor KYB screening | [GitHub](https://github.com/allengoldon/ofac-sanctions-kyb-radar-mcp) · [Hosted MCP](https://mcp.apify.com/?actors=devpulse_labs/ofac-sanctions-kyb-radar-mcp) |
+| **`domain-tls-dns-security-mcp`** | Perimeter TLS/SSL certs, SPF/DMARC/DKIM/CAA DNS & HTTP headers | [GitHub](https://github.com/allengoldon/domain-tls-dns-security-mcp) · [Hosted MCP](https://mcp.apify.com/?actors=devpulse_labs/domain-tls-dns-security-mcp) |
+| **`devpulse-ai-ready-pr-gate`** | Free GitHub Action enforcing Dockerfile, OpenAPI, CSP/HSTS & SARIF gates | [GitHub Marketplace](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate) · [Source](https://github.com/allengoldon/devpulse-ai-ready-pr-gate) |
+| **`DevSecOps & Vendor KYB Evidence Pack`** | Printable white-label HTML/PDF dossiers + 40-question SOC 2 / KYB pack ($29/$59) | [Live Preview](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html) · [Buy on Gumroad](https://havsoul.gumroad.com/l/devsecops-evidence-pack) |
 
 ---
 
 ## Testing
 
 ```bash
-# Offline unit tests (mocked Docker Hub, OSV, and CISA KEV fixtures)
 python3 -B -m unittest discover -s tests -p 'test_*.py' -v
-
-# Optional live API smoke check
 RUN_LIVE_TESTS=1 python3 -B -m unittest tests.test_live_smoke -v
 ```
+
+---
+
+## Upgrade to Audit-Ready Compliance Reports, CI/CD PR Gates & 24×7 Hosted MCP
+
+- **One-Click White-Label HTML/PDF Reports + 40-Question SOC 2 / KYB Pack:** Preview the [**Interactive White-Label Compliance Dossier**](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html) *(press `Cmd/Ctrl+P` in your browser to test print-ready PDF export)* and grab the [**DevSecOps & Vendor KYB Evidence Pack ($29 Solo / $59 Team)**](https://havsoul.gumroad.com/l/devsecops-evidence-pack).
+- **Full 10-in-1 Engineering & Security Toolkit (Save 60%+):** Unlock [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle).
+- **Automated GitHub CI/CD PR Blocking Gate:** Install [**DevPulse AI-Ready PR Gate on GitHub Marketplace**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate) (`uses: allengoldon/devpulse-ai-ready-pr-gate@v1` · [Source](https://github.com/allengoldon/devpulse-ai-ready-pr-gate)).
+- **24×7 Hosted Cloud MCP & Apify Store (LIVE):** Run scheduled container & SBOM scans on [Apify Store (`devpulse_labs/container-image-osv-dockerhub-radar-mcp`)](https://apify.com/devpulse_labs/container-image-osv-dockerhub-radar-mcp) ([All 23 Actors](https://apify.com/devpulse_labs)) or wire Claude Desktop, Cursor, and Windsurf directly to [`https://mcp.apify.com/?actors=devpulse_labs/container-image-osv-dockerhub-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/container-image-osv-dockerhub-radar-mcp) · [GitHub Source](https://github.com/allengoldon/container-image-osv-dockerhub-radar-mcp).
+- **Build Your Own Hardened MCP Servers:** [**MCP Production Starter Kit ($29/$49)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 Python stdlib & TypeScript MCP templates with DNS-pinned SSRF defense and PPE budget circuit breakers.
